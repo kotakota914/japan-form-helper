@@ -1,0 +1,44 @@
+{
+  "extName": { "message": "Japan Form Helper" },
+  "extDescription": {
+    "message": "Fix full-width, half-width and kana errors on Japanese web forms in one click. Converts what you typed; saves and sends nothing."
+  },
+  "fixPage": { "message": "Fix fields on this page" },
+  "fixHint": {
+    "message": "Reads each field's label (全角, 半角, カナ…) and converts what you already typed. Fields with no clear rule are left alone."
+  },
+  "fixedMany": { "message": "Fixed $1 fields ($2 checked)." },
+  "fixedOne": { "message": "Fixed 1 field ($1 checked)." },
+  "nothingToFix": { "message": "Nothing to fix ($1 filled-in fields checked)." },
+  "noFields": { "message": "No filled-in text fields on this page." },
+  "readError": {
+    "message": "Can't run on this page. Browser pages and the Chrome Web Store block extensions; elsewhere, reload and try again."
+  },
+  "changesTitle": { "message": "Changed fields" },
+  "unnamedField": { "message": "(unnamed field)" },
+  "undo": { "message": "Undo" },
+  "undoAll": { "message": "Undo all" },
+  "undone": { "message": "Restored." },
+  "undoSkipped": { "message": "Not restored: the field was edited after the change." },
+  "focusedTitle": { "message": "Convert one field" },
+  "focusedHint": {
+    "message": "Click inside a field on the page, then choose a type. You can also right-click the field."
+  },
+  "focusDone": { "message": "Converted." },
+  "focusNone": { "message": "Click inside a text field on the page first." },
+  "focusSame": { "message": "Nothing to convert in that field." },
+  "focusSensitive": { "message": "Password fields are never changed." },
+  "promise": { "message": "Never submits forms. Skips passwords. Saves and sends nothing." },
+  "kind_half": { "message": "Half-width" },
+  "kind_full": { "message": "Full-width" },
+  "kind_katakana": { "message": "Katakana" },
+  "kind_hiragana": { "message": "Hiragana" },
+  "kind_halfKana": { "message": "Half-width kana" },
+  "kind_noHalfKana": { "message": "Full-width kana" },
+  "menuRoot": { "message": "Japan Form Helper: convert this field" },
+  "menu_half": { "message": "Half-width (ＡＢＣ１２３ → ABC123)" },
+  "menu_full": { "message": "Full-width (ABC123 → ＡＢＣ１２３)" },
+  "menu_katakana": { "message": "Katakana (やまだ → ヤマダ)" },
+  "menu_hiragana": { "message": "Hiragana (ヤマダ → やまだ)" },
+  "menu_halfKana": { "message": "Half-width katakana (ヤマダ → ﾔﾏﾀﾞ)" }
+}

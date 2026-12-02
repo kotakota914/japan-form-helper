@@ -1,0 +1,44 @@
+{
+  "extName": { "message": "Japan Form Helper" },
+  "extDescription": {
+    "message": "日本のフォームの「全角で入力」「半角数字のみ」「フリガナ」エラーを1クリックで解消。入力済みの文字の種類を変換するだけで、保存も送信もしません。"
+  },
+  "fixPage": { "message": "このページの入力欄を直す" },
+  "fixHint": {
+    "message": "各欄のラベル(全角・半角・カナなど)を読み取り、入力済みの文字を変換します。指定がはっきりしない欄は変更しません。"
+  },
+  "fixedMany": { "message": "$1 件の欄を直しました(確認した欄: $2 件)。" },
+  "fixedOne": { "message": "1 件の欄を直しました(確認した欄: $1 件)。" },
+  "nothingToFix": { "message": "直す必要のある欄はありませんでした(確認した欄: $1 件)。" },
+  "noFields": { "message": "このページには入力済みのテキスト欄がありません。" },
+  "readError": {
+    "message": "このページでは実行できません。ブラウザの設定画面や Chrome ウェブストアでは拡張が動きません。それ以外のページでは、再読み込みしてからもう一度お試しください。"
+  },
+  "changesTitle": { "message": "変更した欄" },
+  "unnamedField": { "message": "(名前のない欄)" },
+  "undo": { "message": "元に戻す" },
+  "undoAll": { "message": "すべて元に戻す" },
+  "undone": { "message": "元に戻しました。" },
+  "undoSkipped": { "message": "変換後に書き直された欄のため、元に戻しませんでした。" },
+  "focusedTitle": { "message": "1つの欄だけ変換" },
+  "focusedHint": {
+    "message": "ページ上の入力欄をクリックしてから、種類を選びます。入力欄を右クリックしても選べます。"
+  },
+  "focusDone": { "message": "変換しました。" },
+  "focusNone": { "message": "先に、ページ上のテキスト入力欄をクリックしてください。" },
+  "focusSame": { "message": "その欄には変換する文字がありません。" },
+  "focusSensitive": { "message": "パスワード欄は変更しません。" },
+  "promise": { "message": "フォームの送信はしません。パスワード欄には触れません。保存も送信もしません。" },
+  "kind_half": { "message": "半角" },
+  "kind_full": { "message": "全角" },
+  "kind_katakana": { "message": "カタカナ" },
+  "kind_hiragana": { "message": "ひらがな" },
+  "kind_halfKana": { "message": "半角カナ" },
+  "kind_noHalfKana": { "message": "全角カナ" },
+  "menuRoot": { "message": "Japan Form Helper: この欄を変換" },
+  "menu_half": { "message": "半角(ＡＢＣ１２３ → ABC123)" },
+  "menu_full": { "message": "全角(ABC123 → ＡＢＣ１２３)" },
+  "menu_katakana": { "message": "カタカナ(やまだ → ヤマダ)" },
+  "menu_hiragana": { "message": "ひらがな(ヤマダ → やまだ)" },
+  "menu_halfKana": { "message": "半角カタカナ(ヤマダ → ﾔﾏﾀﾞ)" }
+}

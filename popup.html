@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1 data-i18n="extName"></h1>
+
+    <!-- ページ全体をまとめて直すボタン -->
+    <button id="fix" type="button" class="primary" data-i18n="fixPage"></button>
+    <p id="status" role="status"></p>
+    <p id="fix-hint" class="note" data-i18n="fixHint"></p>
+
+    <!-- 変更した欄の一覧(変更があるときだけ表示する) -->
+    <section id="changes" hidden>
+      <div class="section-head">
+        <h2 data-i18n="changesTitle"></h2>
+        <button id="undo-all" type="button" class="link" data-i18n="undoAll"></button>
+      </div>
+      <ul id="list"></ul>
+    </section>
+
+    <!-- カーソルのある欄だけを、選んだ種類に変換するボタン -->
+    <section>
+      <h2 data-i18n="focusedTitle"></h2>
+      <p class="note" data-i18n="focusedHint"></p>
+      <div id="kinds"></div>
+    </section>
+
+    <p class="promise" data-i18n="promise"></p>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

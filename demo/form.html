@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample form — Japan Form Helper</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
+      body {
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 0 16px;
+        font: 14px/1.6 system-ui, -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        margin: 28px 0 8px;
+        font-size: 15px;
+        border-bottom: 1px solid #8884;
+      }
+      .intro,
+      .note,
+      small {
+        color: #777;
+      }
+      .row {
+        margin: 10px 0;
+      }
+      label {
+        display: inline-block;
+        min-width: 150px;
+      }
+      input,
+      textarea {
+        padding: 4px 6px;
+        font: inherit;
+      }
+      input[type='text'],
+      input[type='tel'],
+      input[type='email'],
+      input:not([type]) {
+        width: 260px;
+      }
+      input.short {
+        width: 80px;
+      }
+      textarea {
+        width: 420px;
+        height: 48px;
+      }
+      table {
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 6px 10px 6px 0;
+        text-align: left;
+        vertical-align: top;
+        font-weight: normal;
+      }
+      th {
+        min-width: 140px;
+      }
+      dt {
+        margin-top: 10px;
+      }
+      dd {
+        margin: 2px 0 0;
+      }
+      #check-result {
+        padding: 10px;
+        border: 1px solid #8886;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Sample form / 見本のフォーム</h1>
+    <p class="intro">
+      A made-up form for trying Japan Form Helper. Every field is pre-filled with the "wrong" kind of
+      characters. Click the extension icon, then <b>Fix fields on this page</b>. Nothing is sent
+      anywhere, and all names and numbers are fictional.<br />
+      Japan Form Helper を試すための架空のフォームです。どの欄にも、わざと指定と違う種類の文字が入っています。
+      送信ボタンを押してもどこにも送信されません。氏名や番号はすべて架空のものです。
+    </p>
+
+    <form id="sample-form">
+      <!-- 1. label 要素で結び付けられた欄 -->
+      <h2>1. お客様情報</h2>
+      <div class="row">
+        <label for="name">お名前(全角)</label>
+        <input id="name" name="name" type="text" value="Taro Yamada" data-expect="Ｔａｒｏ　Ｙａｍａｄａ" />
+      </div>
+      <div class="row">
+        <label for="kana">フリガナ</label>
+        <input id="kana" name="kana" type="text" value="やまだ たろう" aria-describedby="kana-note" data-expect="ヤマダ　タロウ" />
+        <div class="note" id="kana-note">全角カタカナで入力してください</div>
+      </div>
+      <div class="row">
+        <label for="hira">ふりがな</label>
+        <input id="hira" name="hira" type="text" value="ヤマダ タロウ" data-expect="やまだ　たろう" />
+      </div>
+
+      <!-- 2. 表で組まれた欄(項目名はとなりのセルにある) -->
+      <h2>2. ご連絡先</h2>
+      <table>
+        <tr>
+          <th>郵便番号</th>
+          <td>
+            <input class="short" name="zip1" type="text" value="１２３" data-expect="123" /> -
+            <input class="short" name="zip2" type="text" value="４５６７" data-expect="4567" />
+            <small>半角数字</small>
+          </td>
+        </tr>
+        <tr>
+          <th>電話番号</th>
+          <td><input name="tel" type="tel" value="０９０ー００００ー００００" data-expect="090-0000-0000" /></td>
+        </tr>
+        <tr>
+          <th>メールアドレス</th>
+          <td><input name="email" type="email" value="ｔａｒｏ＠ｅｘａｍｐｌｅ．ｃｏｍ" data-expect="taro@example.com" /></td>
+        </tr>
+        <tr>
+          <th>ご住所</th>
+          <td>
+            <input name="address" type="text" value="東京都サンプル区1-2-3 ｻﾝﾌﾟﾙﾋﾞﾙ 101" data-expect="東京都サンプル区１－２－３　サンプルビル　１０１" /><br />
+            <small>※全角で入力してください(半角不可)</small>
+          </td>
+        </tr>
+        <tr>
+          <th>フリガナ</th>
+          <td>
+            セイ <input class="short" name="sei_kana" type="text" value="ﾔﾏﾀﾞ" data-expect="ヤマダ" />
+            メイ <input class="short" name="mei_kana" type="text" value="たろう" data-expect="タロウ" />
+            <small>全角カナ</small>
+          </td>
+        </tr>
+      </table>
+
+      <!-- 3. 定義リストで組まれた欄、placeholder や pattern だけが手がかりの欄 -->
+      <h2>3. お手続き</h2>
+      <dl>
+        <dt>口座名義</dt>
+        <dd>
+          <input name="account_name" type="text" value="ヤマダ タロウ" data-expect="ﾔﾏﾀﾞ ﾀﾛｳ" />
+          <small>半角カナ</small>
+        </dd>
+        <dt>会社名</dt>
+        <dd>
+          <input name="company" type="text" value="ｻﾝﾌﾟﾙ商事 ABC" data-expect="サンプル商事 ABC" />
+          <small>※半角カタカナは使用できません</small>
+        </dd>
+        <dt>会員番号</dt>
+        <dd><input name="member_no" type="text" pattern="[0-9]{6}" value="１２３４５６" data-expect="123456" /></dd>
+        <dt>ログインID</dt>
+        <dd><input name="login_id" type="text" placeholder="半角英数字" value="ｓａｍｐｌｅ＿０１" data-expect="sample_01" /></dd>
+        <dt>ユーザー名(半角英数字)</dt>
+        <dd>
+          <!-- React と同じ仕組みで値を管理している欄(下のスクリプトを参照) -->
+          <input id="react-like" name="username" type="text" value="ＵＳＥＲ０１" data-expect="USER01" />
+          <small>アプリ側が覚えている値: <output id="react-state" data-expect-state="USER01"></output></small>
+        </dd>
+      </dl>
+
+      <!-- 4. 変更してはいけない欄(data-expect が無い欄は「変わらないこと」を確かめる) -->
+      <h2>4. 変更されない欄</h2>
+      <div class="row">
+        <label for="kanji">お名前(漢字)</label>
+        <input id="kanji" name="name_kanji" type="text" value="山田 たろう" />
+        <small>指定なし</small>
+      </div>
+      <div class="row">
+        <label for="nickname">ニックネーム</label>
+        <input id="nickname" name="nickname" type="text" value="たろうＡＢＣabc" />
+        <small>全角・半角どちらでも可</small>
+      </div>
+      <div class="row">
+        <label for="password">パスワード</label>
+        <input id="password" name="password" type="password" value="ｐａｓｓ１２３４" />
+        <small>半角英数字</small>
+      </div>
+      <div class="row">
+        <label for="pin">暗証番号</label>
+        <input id="pin" name="pin" type="text" value="１２３４" />
+        <small>半角数字4桁</small>
+      </div>
+      <div class="row">
+        <label for="plan">会員種別(半角)</label>
+        <input id="plan" name="plan" type="text" value="Ａ" readonly />
+        <small>読み取り専用</small>
+      </div>
+      <p class="row">
+        氏名 <input class="short" name="inline_name" type="text" value="さくら" />
+        フリガナ <input class="short" name="inline_kana" type="text" value="さくら" />
+        <small>(全角カナ)どちらの欄の説明か判別できない並び</small>
+      </p>
+      <div class="row">
+        <label for="memo">備考</label>
+        <textarea id="memo" name="memo">よろしく ｵﾈｶﾞｲ します ABC １２３</textarea>
+      </div>
+      <input type="hidden" name="token" value="ＡＢＣ" />
+
+      <p><button type="submit">送信(どこにも送信されません)</button> <span id="submit-note"></span></p>
+    </form>
+
+    <pre id="check-result" hidden></pre>
+
+    <script>
+      // この見本フォームは実際には何も送信しない。送信しようとした回数だけ数えておく
+      // (拡張が勝手に送信しないことを確かめるため)。
+      let submitCount = 0;
+      document.getElementById('sample-form').addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitCount++;
+        document.getElementById('submit-note').textContent = 'Not sent (this is a sample form).';
+      });
+
+      // React が入力欄の値を管理する仕組みを、小さく再現した欄。
+      // React は value への代入を横取りして「自分が最後に書き込んだ値」を覚えておき、
+      // input イベントが来たときに実際の値と同じなら「何も変わっていない」として無視する。
+      (function () {
+        const input = document.getElementById('react-like');
+        const output = document.getElementById('react-state');
+        const native = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+        let state = input.value; // アプリが覚えている値
+        let tracked = input.value; // 最後に自分で書き込んだ値
+        output.textContent = state;
+        Object.defineProperty(input, 'value', {
+          configurable: true,
+          get() {
+            return native.get.call(this);
+          },
+          set(value) {
+            tracked = String(value);
+            native.set.call(this, value);
+          },
+        });
+        input.addEventListener('input', () => {
+          const actual = native.get.call(input);
+          if (actual !== tracked) {
+            tracked = actual;
+            state = actual;
+            output.textContent = state;
+          }
+          // 再描画: 画面の値がアプリの覚えている値と違っていたら、覚えている値に戻す。
+          queueMicrotask(() => {
+            if (native.get.call(input) !== state) input.value = state;
+          });
+        });
+      })();
+
+      // アドレスの末尾に #check を付けて開くと、拡張を入れなくても変換結果を自動で確かめられる。
+      if (location.hash === '#check') {
+        const script = document.createElement('script');
+        script.src = 'check.js';
+        document.body.append(script);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,231 @@
+:root {
+  color-scheme: light dark;
+  --text: #1f1f1f;
+  --muted: #5f6368;
+  --line: #e0e3e7;
+  --bg: #ffffff;
+  --soft: #f1f3f4;
+  --accent: #1a73e8;
+  --on-accent: #ffffff;
+  --after: #137333;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e8eaed;
+    --muted: #9aa0a6;
+    --line: #3c4043;
+    --bg: #202124;
+    --soft: #2d2f33;
+    --accent: #8ab4f8;
+    --on-accent: #202124;
+    --after: #81c995;
+  }
+}
+
+body {
+  width: 340px;
+  margin: 0;
+  padding: 12px 14px 12px;
+  font: 13px/1.5 system-ui, -apple-system, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.primary {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+#status {
+  margin: 6px 0 0;
+}
+
+/* 知らせることがないあいだは、すき間ができないように行ごと消す */
+#status:empty {
+  display: none;
+}
+
+.note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  background: transparent;
+  font-size: 12px;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+ul {
+  max-height: 232px;
+  margin: 4px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+/* 1行 = 上段に欄の名前と変換の種類、下段に「変換前 → 変換後」、右端に元に戻すボタン */
+li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: 'label kind undo' 'values values undo';
+  column-gap: 8px;
+  align-items: center;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+li:first-child {
+  border-top: 0;
+}
+
+.label {
+  grid-area: label;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.kind {
+  grid-area: kind;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 11px;
+  color: var(--muted);
+  background: var(--soft);
+  white-space: nowrap;
+}
+
+.values {
+  grid-area: values;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap; /* 全角スペースと半角スペースの違いが分かるよう、空白をそのまま表示する */
+}
+
+/* 変換前・変換後をそれぞれひとかたまりにして、入りきらないときは値の途中ではなく矢印の前後で折り返す */
+.before,
+.after {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+
+.before {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.arrow {
+  margin: 0 5px;
+  color: var(--muted);
+}
+
+.after {
+  color: var(--after);
+  font-weight: 600;
+}
+
+.undo {
+  grid-area: undo;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--text);
+  background: transparent;
+  white-space: nowrap;
+}
+
+.undo:hover,
+.kind-button:hover {
+  background: var(--soft);
+}
+
+#kinds {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+/* ボタンの上段に種類の名前、下段に小さく変換例を出す */
+.kind-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text);
+  background: transparent;
+}
+
+.example {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.promise {
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--muted);
+}
